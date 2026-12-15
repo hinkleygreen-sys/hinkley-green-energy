@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>莫哈維案址開發時程表 | Mojave PV+BESS Development Schedule</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f6f8f7;--surface:#fff;--ink:#10252f;--muted:#4c626c;--line:#d5dfdc;--c1:#1c7c70;--c2:#b0700c;--c3:#2e6fb7;--c4:#6b4fa3;--ms:#c0392b;--cw:20px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b22;--surface:#142830;--ink:#eaf2f0;--muted:#a3b7bd;--line:#26404a;--c1:#4cc3b1;--c2:#e8a947;--c3:#6fa8e8;--c4:#a78bde;--ms:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#0d1b22;--surface:#142830;--ink:#eaf2f0;--muted:#a3b7bd;--line:#26404a;--c1:#4cc3b1;--c2:#e8a947;--c3:#6fa8e8;--c4:#a78bde;--ms:#ff7b6b}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:40px 0 10px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:46em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted);margin-bottom:14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.chart{position:relative;min-width:calc(250px + var(--cw)*48)}
+.row{display:flex;border-bottom:1px solid var(--line);min-height:36px;align-items:center}
+.row:last-child{border-bottom:0}
+.lab{flex:0 0 250px;position:sticky;left:0;z-index:2;background:var(--surface);padding:4px 12px;font-size:14px;line-height:1.4;border-right:1px solid var(--line)}
+.lab small{display:block;color:var(--muted);font-size:12px}
+.trk{position:relative;flex:0 0 calc(var(--cw)*48);height:36px}
+.bar{position:absolute;top:8px;height:20px;border-radius:3px;background:var(--k)}
+.bar.crit{outline:2px solid var(--ink);outline-offset:1px}
+.ms{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;background:var(--ms);transform:rotate(45deg) scale(.8)}
+.hd .lab{font-weight:700}
+.hd .trk{height:34px}
+.yr{position:absolute;top:0;bottom:0;border-left:1px solid var(--line);padding:6px 6px;font-size:13px;font-weight:700;color:var(--muted)}
+.vl{position:absolute;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none;z-index:1}
+.grp{background:var(--bg);font-weight:700;font-size:14px;padding:6px 12px;border-bottom:1px solid var(--line);position:sticky;left:0}
+.msl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.msl div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ms);border-radius:6px;padding:12px 16px;font-size:15px}
+.msl b{display:block}
+.msl span{color:var(--muted);font-size:14px}
+ul{padding-left:1.2em;margin:0}
+li{margin:6px 0;max-width:48em}
+.note{color:var(--muted);font-size:14px;margin-top:32px;max-width:48em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>加州莫哈維案址開發時程表</h1>
+<p class="sub">PV + BESS 複合電廠・APN 0489-192-24-0000・規劃起點 2026 年 12 月。以下為規劃假設，各項時程需向 SCE／CAISO、聖伯納迪諾郡及專業顧問查證。</p>
+<div class="legend"><span style="--k:var(--c1)">土地與調查</span><span style="--k:var(--c2)">環境與許可</span><span style="--k:var(--c3)">併網與商務</span><span style="--k:var(--c4)">融資與建設</span><span style="--k:var(--ms)">里程碑</span><span style="--k:transparent;"><b style="outline:2px solid var(--ink);outline-offset:1px;display:inline-block;width:12px;height:8px;margin-right:6px"></b>關鍵路徑</span></div>
+<div class="scroll"><div class="chart" id="chart" role="img" aria-label="開發時程甘特圖"></div></div>
+
+<h2>主要里程碑</h2>
+<div class="msl">
+<div><b>第 3 個月（2027/02）</b><span>取得土地選擇權或租約</span></div>
+<div><b>第 22 個月（2028/10）</b><span>CUP 與 CEQA 核准</span></div>
+<div><b>第 30 個月（2029/06）</b><span>併網協議簽署，財務close（FID）</span></div>
+<div><b>第 45 個月（2030/09）</b><span>商轉（COD）</span></div>
+</div>
+
+<h2>規劃假設與風險</h2>
+<ul>
+<li><b>關鍵路徑是併網。</b>CAISO 叢集研究與升級工程時間最不確定，這裡假設約 26 個月。若排隊順序或網路升級延後，整體商轉日期會跟著後移。</li>
+<li><b>生態調查有季節限制。</b>沙漠陸龜等調查須在適當季節進行，錯過春季窗口可能整體延後一年。</li>
+<li><b>稅收抵免要另外建模。</b>光電部分若在 2026 年 7 月 4 日前未完成開工安全港，且無法在 2027 年底前投運，很可能拿不到聯邦 ITC。儲能 ITC 仍可適用，但須符合外國實體（FEOC）規則，採購策略要在前 8 個月內定案。</li>
+<li><b>PPA 或容量合約最好在 FID 前簽妥。</b>沒有穩定的收益合約，融資會很困難。</li>
+<li>目前沒有土地面積與裝機容量，施工期與設備採購期均以約 150 MW PV 加同容量儲能的規模粗估，需依實際規模調整。</li>
+</ul>
+<p class="note">此為一般性規劃參考，不構成法律、稅務或投資建議。</p>
+</div>
+<script>
+(function(){
+var CW=20,N=48;
+var G=[
+{t:"土地與調查",k:"--c1",r:[
+ ["土地選擇權／租約談判","與信託所有人洽談",0,3,0],
+ ["產權、ALTA 測量、地質調查","",1,5,0]]},
+{t:"環境與許可",k:"--c2",r:[
+ ["生態調查","陸龜、約書亞樹、穴鴞",2,11,0],
+ ["水文分析與防洪設計","滯洪池、基礎墊高",3,8,0],
+ ["CUP 與 CEQA（EIR）","聖伯納迪諾郡",6,22,1],
+ ["CESA 附帶獵捕許可（ITP）","視調查結果而定",12,24,0]]},
+{t:"併網與商務",k:"--c3",r:[
+ ["SCE／CAISO 併網申請與研究","最大不確定性",2,28,1],
+ ["併網協議（GIA）","",28,30,1],
+ ["PPA／容量合約洽談","",14,28,0],
+ ["FEOC 與稅務結構規劃","供應鏈、持股合規",0,8,0]]},
+{t:"融資與建設",k:"--c4",r:[
+ ["融資與 FID","",24,30,0],
+ ["詳細設計","",28,34,0],
+ ["設備採購與 EPC 招標","",26,33,0],
+ ["施工","土建、光電、儲能",31,43,1],
+ ["調試與併網測試","",42,45,1]]}
+];
+var M=[[3,"土地"],[22,"CUP"],[30,"FID"],[45,"COD"]];
+var c=document.getElementById('chart'),h='';
+h+='<div class="row hd"><div class="lab">項目</div><div class="trk">'+
+ [["2026",0,1],["2027",1,12],["2028",13,12],["2029",25,12],["2030",37,11]].map(function(y){return '<div class="yr" style="left:'+y[1]*CW+'px;width:'+y[2]*CW+'px">'+(y[2]>2?y[0]:'')+'</div>'}).join('')+'</div></div>';
+G.forEach(function(g){
+ h+='<div class="grp">'+g.t+'</div>';
+ g.r.forEach(function(r){
+  h+='<div class="row"><div class="lab">'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><div class="trk"><div class="bar'+(r[4]?' crit':'')+'" style="--k:var('+g.k+');left:'+r[2]*CW+'px;width:'+(r[3]-r[2])*CW+'px" title="第 '+r[2]+'–'+r[3]+' 個月"></div></div></div>';
+ });
+});
+h+='<div class="row"><div class="lab">里程碑</div><div class="trk">'+M.map(function(m){return '<div class="ms" style="left:'+m[0]*CW+'px" title="'+m[1]+'"></div>'}).join('')+'</div></div>';
+c.innerHTML=h;
+[1,13,25,37].forEach(function(m){var l=document.createElement('div');l.className='vl';l.style.left='calc(250px + '+m*CW+'px)';c.appendChild(l)});
+})();
+</script>
+</body>
+</html>

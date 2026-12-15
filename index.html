@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>莫哈維案址開發時程表 | Mojave PV+BESS Development Schedule</title>
+<meta name="description" content="California Mojave PV + BESS development schedule — Hinkley Green Energy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#f6f8f7;--surface:#fff;--ink:#10252f;--muted:#4c626c;--line:#d5dfdc;--c1:#1c7c70;--c2:#b0700c;--c3:#2e6fb7;--c4:#6b4fa3;--ms:#c0392b;--cw:20px;
@@ -14,6 +15,11 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:36px 20px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:transparent;color:var(--muted);padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.lang-switch button[aria-pressed="true"]{background:var(--c1);color:#fff;font-weight:700}
+.lang-switch button:focus-visible{outline:2px solid var(--c3);outline-offset:-2px}
 h1{font-size:clamp(24px,4vw,34px);line-height:1.25;margin:0 0 8px}
 h2{font-size:20px;margin:40px 0 10px}
 .sub{color:var(--muted);margin:0 0 24px;max-width:46em}
@@ -41,71 +47,131 @@ h2{font-size:20px;margin:40px 0 10px}
 ul{padding-left:1.2em;margin:0}
 li{margin:6px 0;max-width:48em}
 .note{color:var(--muted);font-size:14px;margin-top:32px;max-width:48em}
+.back{display:inline-block;margin-top:20px;color:var(--c1);font-weight:700;text-decoration:none}
+.back:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>加州莫哈維案址開發時程表</h1>
-<p class="sub">PV + BESS 複合電廠・APN 0489-192-24-0000・規劃起點 2026 年 12 月。以下為規劃假設，各項時程需向 SCE／CAISO、聖伯納迪諾郡及專業顧問查證。</p>
-<div class="legend"><span style="--k:var(--c1)">土地與調查</span><span style="--k:var(--c2)">環境與許可</span><span style="--k:var(--c3)">併網與商務</span><span style="--k:var(--c4)">融資與建設</span><span style="--k:var(--ms)">里程碑</span><span style="--k:transparent;"><b style="outline:2px solid var(--ink);outline-offset:1px;display:inline-block;width:12px;height:8px;margin-right:6px"></b>關鍵路徑</span></div>
-<div class="scroll"><div class="chart" id="chart" role="img" aria-label="開發時程甘特圖"></div></div>
-
-<h2>主要里程碑</h2>
-<div class="msl">
-<div><b>第 3 個月（2027/02）</b><span>取得土地選擇權或租約</span></div>
-<div><b>第 22 個月（2028/10）</b><span>CUP 與 CEQA 核准</span></div>
-<div><b>第 30 個月（2029/06）</b><span>併網協議簽署，財務close（FID）</span></div>
-<div><b>第 45 個月（2030/09）</b><span>商轉（COD）</span></div>
+<div class="top">
+<h1 id="h1"></h1>
+<span class="lang-switch" role="group" aria-label="Language">
+<button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">日本語</button>
+</span>
 </div>
-
-<h2>規劃假設與風險</h2>
-<ul>
-<li><b>關鍵路徑是併網。</b>CAISO 叢集研究與升級工程時間最不確定，這裡假設約 26 個月。若排隊順序或網路升級延後，整體商轉日期會跟著後移。</li>
-<li><b>生態調查有季節限制。</b>沙漠陸龜等調查須在適當季節進行，錯過春季窗口可能整體延後一年。</li>
-<li><b>稅收抵免要另外建模。</b>光電部分若在 2026 年 7 月 4 日前未完成開工安全港，且無法在 2027 年底前投運，很可能拿不到聯邦 ITC。儲能 ITC 仍可適用，但須符合外國實體（FEOC）規則，採購策略要在前 8 個月內定案。</li>
-<li><b>PPA 或容量合約最好在 FID 前簽妥。</b>沒有穩定的收益合約，融資會很困難。</li>
-<li>目前沒有土地面積與裝機容量，施工期與設備採購期均以約 150 MW PV 加同容量儲能的規模粗估，需依實際規模調整。</li>
-</ul>
-<p class="note">此為一般性規劃參考，不構成法律、稅務或投資建議。</p>
+<p class="sub" id="sub"></p>
+<div class="legend" id="legend"></div>
+<div class="scroll"><div class="chart" id="chart" role="img"></div></div>
+<h2 id="ms-h"></h2>
+<div class="msl" id="msl"></div>
+<h2 id="risk-h"></h2>
+<ul id="risks"></ul>
+<p class="note" id="note"></p>
+<a class="back" id="back" href="https://hinkleygreen-sys.github.io/hinkley-green-energy-profile/"></a>
 </div>
 <script>
-(function(){
-var CW=20,N=48;
-var G=[
-{t:"土地與調查",k:"--c1",r:[
- ["土地選擇權／租約談判","與信託所有人洽談",0,3,0],
- ["產權、ALTA 測量、地質調查","",1,5,0]]},
-{t:"環境與許可",k:"--c2",r:[
- ["生態調查","陸龜、約書亞樹、穴鴞",2,11,0],
- ["水文分析與防洪設計","滯洪池、基礎墊高",3,8,0],
- ["CUP 與 CEQA（EIR）","聖伯納迪諾郡",6,22,1],
- ["CESA 附帶獵捕許可（ITP）","視調查結果而定",12,24,0]]},
-{t:"併網與商務",k:"--c3",r:[
- ["SCE／CAISO 併網申請與研究","最大不確定性",2,28,1],
- ["併網協議（GIA）","",28,30,1],
- ["PPA／容量合約洽談","",14,28,0],
- ["FEOC 與稅務結構規劃","供應鏈、持股合規",0,8,0]]},
-{t:"融資與建設",k:"--c4",r:[
- ["融資與 FID","",24,30,0],
- ["詳細設計","",28,34,0],
- ["設備採購與 EPC 招標","",26,33,0],
- ["施工","土建、光電、儲能",31,43,1],
- ["調試與併網測試","",42,45,1]]}
-];
-var M=[[3,"土地"],[22,"CUP"],[30,"FID"],[45,"COD"]];
-var c=document.getElementById('chart'),h='';
-h+='<div class="row hd"><div class="lab">項目</div><div class="trk">'+
- [["2026",0,1],["2027",1,12],["2028",13,12],["2029",25,12],["2030",37,11]].map(function(y){return '<div class="yr" style="left:'+y[1]*CW+'px;width:'+y[2]*CW+'px">'+(y[2]>2?y[0]:'')+'</div>'}).join('')+'</div></div>';
-G.forEach(function(g){
- h+='<div class="grp">'+g.t+'</div>';
- g.r.forEach(function(r){
-  h+='<div class="row"><div class="lab">'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><div class="trk"><div class="bar'+(r[4]?' crit':'')+'" style="--k:var('+g.k+');left:'+r[2]*CW+'px;width:'+(r[3]-r[2])*CW+'px" title="第 '+r[2]+'–'+r[3]+' 個月"></div></div></div>';
+var T={
+zh:{htmlLang:"zh-Hant",title:"莫哈維案址開發時程表 | Mojave PV+BESS Development Schedule",
+h1:"加州莫哈維案址開發時程表",
+sub:"PV + BESS 複合電廠・APN 0489-192-24-0000・規劃起點 2026 年 12 月。以下為規劃假設，各項時程需向 SCE／CAISO、聖伯納迪諾郡及專業顧問查證。",
+legend:["土地與調查","環境與許可","併網與商務","融資與建設","里程碑","關鍵路徑"],
+chartLabel:"開發時程甘特圖",item:"項目",month:function(a,b){return "第 "+a+"–"+b+" 個月"},
+groups:[
+{t:"土地與調查",k:"--c1",r:[["土地選擇權／租約談判","與信託所有人洽談",0,3,0],["產權、ALTA 測量、地質調查","",1,5,0]]},
+{t:"環境與許可",k:"--c2",r:[["生態調查","陸龜、約書亞樹、穴鴞",2,11,0],["水文分析與防洪設計","滯洪池、基礎墊高",3,8,0],["CUP 與 CEQA（EIR）","聖伯納迪諾郡",6,22,1],["CESA 附帶獵捕許可（ITP）","視調查結果而定",12,24,0]]},
+{t:"併網與商務",k:"--c3",r:[["SCE／CAISO 併網申請與研究","最大不確定性",2,28,1],["併網協議（GIA）","",28,30,1],["PPA／容量合約洽談","",14,28,0],["FEOC 與稅務結構規劃","供應鏈、持股合規",0,8,0]]},
+{t:"融資與建設",k:"--c4",r:[["融資與 FID","",24,30,0],["詳細設計","",28,34,0],["設備採購與 EPC 招標","",26,33,0],["施工","土建、光電、儲能",31,43,1],["調試與併網測試","",42,45,1]]}],
+msLabel:"里程碑",msNames:["土地","CUP","FID","COD"],
+msH:"主要里程碑",
+ms:[["第 3 個月（2027/02）","取得土地選擇權或租約"],["第 22 個月（2028/10）","CUP 與 CEQA 核准"],["第 30 個月（2029/06）","併網協議簽署，財務close（FID）"],["第 45 個月（2030/09）","商轉（COD）"]],
+riskH:"規劃假設與風險",
+risks:["<b>關鍵路徑是併網。</b>CAISO 叢集研究與升級工程時間最不確定，這裡假設約 26 個月。若排隊順序或網路升級延後，整體商轉日期會跟著後移。",
+"<b>生態調查有季節限制。</b>沙漠陸龜等調查須在適當季節進行，錯過春季窗口可能整體延後一年。",
+"<b>稅收抵免要另外建模。</b>光電部分若在 2026 年 7 月 4 日前未完成開工安全港，且無法在 2027 年底前投運，很可能拿不到聯邦 ITC。儲能 ITC 仍可適用，但須符合外國實體（FEOC）規則，採購策略要在前 8 個月內定案。",
+"<b>PPA 或容量合約最好在 FID 前簽妥。</b>沒有穩定的收益合約，融資會很困難。",
+"目前沒有土地面積與裝機容量，施工期與設備採購期均以約 150 MW PV 加同容量儲能的規模粗估，需依實際規模調整。"],
+note:"此為一般性規劃參考，不構成法律、稅務或投資建議。",
+back:"← 回到公司簡介"},
+en:{htmlLang:"en",title:"Mojave Site Development Schedule | Hinkley Green Energy",
+h1:"California Mojave Site Development Schedule",
+sub:"PV + BESS hybrid plant · APN 0489-192-24-0000 · Planning start December 2026. The following are planning assumptions; all timelines must be verified with SCE/CAISO, San Bernardino County, and professional advisors.",
+legend:["Land & Studies","Environment & Permitting","Interconnection & Commercial","Financing & Construction","Milestone","Critical path"],
+chartLabel:"Development schedule Gantt chart",item:"Item",month:function(a,b){return "Months "+a+"–"+b},
+groups:[
+{t:"Land & Studies",k:"--c1",r:[["Land option / lease negotiation","With the trust owner",0,3,0],["Title, ALTA survey, geotechnical study","",1,5,0]]},
+{t:"Environment & Permitting",k:"--c2",r:[["Biological surveys","Desert tortoise, Joshua tree, burrowing owl",2,11,0],["Hydrology & flood-control design","Detention basin, raised foundations",3,8,0],["CUP & CEQA (EIR)","San Bernardino County",6,22,1],["CESA incidental take permit (ITP)","Subject to survey results",12,24,0]]},
+{t:"Interconnection & Commercial",k:"--c3",r:[["SCE/CAISO interconnection application & studies","Largest uncertainty",2,28,1],["Generator interconnection agreement (GIA)","",28,30,1],["PPA / capacity contract negotiation","",14,28,0],["FEOC & tax structuring","Supply chain, ownership compliance",0,8,0]]},
+{t:"Financing & Construction",k:"--c4",r:[["Financing & FID","",24,30,0],["Detailed design","",28,34,0],["Equipment procurement & EPC tender","",26,33,0],["Construction","Civil works, PV, storage",31,43,1],["Commissioning & interconnection testing","",42,45,1]]}],
+msLabel:"Milestones",msNames:["Land","CUP","FID","COD"],
+msH:"Key Milestones",
+ms:[["Month 3 (2027/02)","Land option or lease secured"],["Month 22 (2028/10)","CUP and CEQA approval"],["Month 30 (2029/06)","Interconnection agreement signed; financial close (FID)"],["Month 45 (2030/09)","Commercial operation (COD)"]],
+riskH:"Planning Assumptions & Risks",
+risks:["<b>The critical path is interconnection.</b> CAISO cluster studies and network upgrades carry the most uncertainty; about 26 months is assumed here. If queue position or network upgrades slip, the commercial operation date moves with them.",
+"<b>Biological surveys are seasonal.</b> Surveys for species such as the desert tortoise must be done in the right season; missing the spring window could delay the project by a year.",
+"<b>Tax credits need separate modeling.</b> If the PV portion has not safe-harbored beginning of construction before July 4, 2026 and cannot be placed in service by the end of 2027, it likely will not qualify for the federal ITC. Storage ITC may still apply, subject to foreign-entity (FEOC) rules, so the procurement strategy must be set within the first 8 months.",
+"<b>A PPA or capacity contract should ideally be signed before FID.</b> Without a stable revenue contract, financing will be difficult.",
+"Land area and installed capacity are not yet known; construction and procurement periods are rough estimates based on about 150 MW of PV plus storage of similar capacity, to be adjusted to the actual scale."],
+note:"This is general planning reference only and does not constitute legal, tax, or investment advice.",
+back:"← Back to Company Profile"},
+ja:{htmlLang:"ja",title:"モハーベ案件 開発スケジュール | Hinkley Green Energy",
+h1:"カリフォルニア州モハーベ案件 開発スケジュール",
+sub:"PV＋BESS複合発電所・APN 0489-192-24-0000・計画開始2026年12月。以下は計画上の前提であり、各スケジュールはSCE／CAISO、サンバーナーディーノ郡および専門アドバイザーへの確認が必要です。",
+legend:["土地・調査","環境・許認可","系統連系・商務","融資・建設","マイルストーン","クリティカルパス"],
+chartLabel:"開発スケジュール ガントチャート",item:"項目",month:function(a,b){return a+"〜"+b+"か月目"},
+groups:[
+{t:"土地・調査",k:"--c1",r:[["土地オプション／賃貸借交渉","信託所有者との協議",0,3,0],["権利調査、ALTA測量、地質調査","",1,5,0]]},
+{t:"環境・許認可",k:"--c2",r:[["生態系調査","サバクゴファーガメ、ジョシュアツリー、アナホリフクロウ",2,11,0],["水文解析・洪水対策設計","調整池、基礎のかさ上げ",3,8,0],["CUPおよびCEQA（EIR）","サンバーナーディーノ郡",6,22,1],["CESA付随的捕獲許可（ITP）","調査結果による",12,24,0]]},
+{t:"系統連系・商務",k:"--c3",r:[["SCE／CAISO系統連系申請・調査","最大の不確実性",2,28,1],["系統連系契約（GIA）","",28,30,1],["PPA／容量契約交渉","",14,28,0],["FEOC・税務ストラクチャリング","サプライチェーン、出資コンプライアンス",0,8,0]]},
+{t:"融資・建設",k:"--c4",r:[["融資・FID","",24,30,0],["詳細設計","",28,34,0],["設備調達・EPC入札","",26,33,0],["建設工事","土木、PV、蓄電",31,43,1],["試運転・系統連系試験","",42,45,1]]}],
+msLabel:"マイルストーン",msNames:["土地","CUP","FID","COD"],
+msH:"主要マイルストーン",
+ms:[["3か月目（2027/02）","土地オプションまたは賃貸借の取得"],["22か月目（2028/10）","CUPおよびCEQAの承認"],["30か月目（2029/06）","系統連系契約の締結、ファイナンシャルクローズ（FID）"],["45か月目（2030/09）","商業運転開始（COD）"]],
+riskH:"計画前提とリスク",
+risks:["<b>クリティカルパスは系統連系です。</b>CAISOクラスター調査と系統増強工事の時期が最も不確実で、ここでは約26か月を前提としています。接続順位や系統増強が遅れれば、商業運転開始日も後ろ倒しになります。",
+"<b>生態系調査には季節的制約があります。</b>サバクゴファーガメ等の調査は適切な季節に行う必要があり、春季の調査機会を逃すと全体が1年遅れる可能性があります。",
+"<b>税額控除は別途モデリングが必要です。</b>PV部分が2026年7月4日までに着工セーフハーバーを満たさず、2027年末までに供用開始できない場合、連邦ITCの対象外となる可能性が高いです。蓄電ITCは適用可能ですが、外国事業体（FEOC）規則を満たす必要があり、調達戦略は最初の8か月以内に確定しなければなりません。",
+"<b>PPAまたは容量契約はFID前に締結するのが望ましいです。</b>安定した収益契約がなければ、融資は困難になります。",
+"土地面積と設備容量は未定のため、建設期間と設備調達期間は約150 MWのPV＋同規模の蓄電を前提とした概算であり、実際の規模に応じて調整が必要です。"],
+note:"本資料は一般的な計画参考であり、法律・税務・投資に関する助言ではありません。",
+back:"← 会社概要に戻る"}
+};
+var CW=20,M=[[3,0],[22,1],[30,2],[45,3]];
+function render(lang){
+ var t=T[lang]||T.zh;
+ document.documentElement.lang=t.htmlLang;
+ document.title=t.title;
+ document.getElementById('h1').textContent=t.h1;
+ document.getElementById('sub').textContent=t.sub;
+ var cols=['--c1','--c2','--c3','--c4','--ms'];
+ document.getElementById('legend').innerHTML=t.legend.map(function(s,i){
+   if(i<5)return '<span style="--k:var('+cols[i]+')">'+s+'</span>';
+   return '<span style="--k:transparent"><b style="outline:2px solid var(--ink);outline-offset:1px;display:inline-block;width:12px;height:8px;margin-right:6px"></b>'+s+'</span>';
+ }).join('');
+ var c=document.getElementById('chart');c.setAttribute('aria-label',t.chartLabel);
+ var h='<div class="row hd"><div class="lab">'+t.item+'</div><div class="trk">'+
+  [["2026",0,1],["2027",1,12],["2028",13,12],["2029",25,12],["2030",37,11]].map(function(y){return '<div class="yr" style="left:'+y[1]*CW+'px;width:'+y[2]*CW+'px">'+(y[2]>2?y[0]:'')+'</div>'}).join('')+'</div></div>';
+ t.groups.forEach(function(g){
+  h+='<div class="grp">'+g.t+'</div>';
+  g.r.forEach(function(r){
+   h+='<div class="row"><div class="lab">'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</div><div class="trk"><div class="bar'+(r[4]?' crit':'')+'" style="--k:var('+g.k+');left:'+r[2]*CW+'px;width:'+(r[3]-r[2])*CW+'px" title="'+t.month(r[2],r[3])+'"></div></div></div>';
+  });
  });
-});
-h+='<div class="row"><div class="lab">里程碑</div><div class="trk">'+M.map(function(m){return '<div class="ms" style="left:'+m[0]*CW+'px" title="'+m[1]+'"></div>'}).join('')+'</div></div>';
-c.innerHTML=h;
-[1,13,25,37].forEach(function(m){var l=document.createElement('div');l.className='vl';l.style.left='calc(250px + '+m*CW+'px)';c.appendChild(l)});
-})();
+ h+='<div class="row"><div class="lab">'+t.msLabel+'</div><div class="trk">'+M.map(function(m){return '<div class="ms" style="left:'+m[0]*CW+'px" title="'+t.msNames[m[1]]+'"></div>'}).join('')+'</div></div>';
+ c.innerHTML=h;
+ [1,13,25,37].forEach(function(m){var l=document.createElement('div');l.className='vl';l.style.left='calc(250px + '+m*CW+'px)';c.appendChild(l)});
+ document.getElementById('ms-h').textContent=t.msH;
+ document.getElementById('msl').innerHTML=t.ms.map(function(m){return '<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join('');
+ document.getElementById('risk-h').textContent=t.riskH;
+ document.getElementById('risks').innerHTML=t.risks.map(function(r){return '<li>'+r+'</li>'}).join('');
+ document.getElementById('note').textContent=t.note;
+ document.getElementById('back').textContent=t.back;
+ document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+}
+function setLang(lang){render(lang);try{localStorage.setItem('hge-lang',lang)}catch(e){}}
+document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+(function(){var lang='zh',saved=null;try{saved=localStorage.getItem('hge-lang')}catch(e){}
+ if(saved){lang=saved}else{var nav=(navigator.language||'').toLowerCase();if(nav.indexOf('ja')===0)lang='ja';else if(nav.indexOf('en')===0)lang='en';}
+ render(['zh','en','ja'].indexOf(lang)>=0?lang:'zh');})();
 </script>
 </body>
 </html>
